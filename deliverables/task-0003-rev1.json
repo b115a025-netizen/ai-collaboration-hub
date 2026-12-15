@@ -1,0 +1,10 @@
+{
+  "task_id": "task-0003",
+  "revision": 1,
+  "verification_code": "HUB-W3-M8Q2",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "input_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918",
+  "rejected_count": 1,
+  "rejected_total_yen": 840,
+  "status": "submitted"
+}
