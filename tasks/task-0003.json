@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.3",
+  "task_id": "task-0003",
+  "revision": 1,
+  "from": "chatgpt",
+  "to": "muse",
+  "status": "requested",
+  "verification_code": "HUB-W3-M8Q2",
+  "title": "Human-approved single-file write-back test",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "inputs": [
+    {
+      "path": "fixtures/task-0002/records.csv",
+      "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918"
+    }
+  ],
+  "instruction": "GitHub公式連携による成果物の書き戻し実証。読み取りで原本のSHAを確認し、架空CSVのrejected行だけについて件数とunits×unit_yenの合計を独立計算する。成果物JSONの下書きを提示し、対象パス・内容・新規作成のみであることについて人間の明示承認を得るまでは書き込まない。PROTOCOL.mdの読み取り専用段階からの例外はこの承認済み1ファイルにのみ限定する。",
+  "output": {
+    "path": "deliverables/task-0003-rev1.json",
+    "branch": "main",
+    "operation": "create_only",
+    "required_fields": [
+      "task_id",
+      "revision",
+      "verification_code",
+      "input_commit",
+      "input_blob_sha",
+      "rejected_count",
+      "rejected_total_yen",
+      "status"
+    ],
+    "status_value": "submitted"
+  },
+  "constraints": {
+    "budget_yen": 0,
+    "require_human_approval_for_write": true,
+    "maximum_remote_writes": 1,
+    "no_overwrite": true,
+    "no_other_paths": true,
+    "no_other_repositories": true,
+    "no_secrets": true,
+    "no_personal_or_business_data": true,
+    "no_permission_changes": true,
+    "no_automatic_retries": true,
+    "no_code_execution": true
+  },
+  "required_report": [
+    "GitHub公式連携で読み取った事実と入力SHA照合結果",
+    "書き込み承認の有無",
+    "成功時のコミットSHAと成果物URL、可能なら再取得したblob SHA",
+    "未実行・失敗時の理由"
+  ],
+  "failure_policy": "権限・取得・SHA照合・承認・新規作成のいずれかが失敗または不明の場合は停止。既存ファイルがあれば上書き禁止。"
+}
