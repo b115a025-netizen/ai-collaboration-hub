@@ -1,0 +1,8 @@
+record_id,group,units,unit_yen,status
+R11,cedar,3,170,accepted
+R12,iris,2,460,pending
+R13,cedar,5,125,accepted
+R14,lotus,1,880,accepted
+R15,iris,4,210,rejected
+R16,lotus,2,315,accepted
+R17,cedar,1,95,pending
