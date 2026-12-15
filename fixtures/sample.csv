@@ -1,0 +1,6 @@
+item_id,category,amount_yen,status
+A01,alpha,1200,complete
+A02,beta,800,pending
+A03,alpha,2500,complete
+A04,beta,1500,complete
+A05,gamma,600,pending
