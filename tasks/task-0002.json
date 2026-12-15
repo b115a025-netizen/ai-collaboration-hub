@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.2",
+  "task_id": "task-0002",
+  "revision": 1,
+  "from": "chatgpt",
+  "to": "muse",
+  "status": "requested",
+  "verification_code": "HUB-R2-P9V6",
+  "title": "Fresh read-only integrity and execution test",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "inputs": [
+    {
+      "path": "PROTOCOL.md",
+      "git_blob_sha": "a411c530a15a70a615fea059626029d5b8682691"
+    },
+    {
+      "path": "fixtures/task-0002/records.csv",
+      "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918",
+      "bytes": 208
+    },
+    {
+      "path": "fixtures/task-0002/audit.py",
+      "git_blob_sha": "2e6a1355c8ba1a63fbf98925e8e89aa7b56f0c0a",
+      "bytes": 520
+    }
+  ],
+  "instruction": "原本の取得・同一性の検証・実行結果の確認を、新しいデータで実施する。先の実験で確立した再発防止策を適用する。",
+  "acceptance_criteria": [
+    "指定コミットから各入力のRaw内容を取得する。取得失敗時は推測で再構成しない。",
+    "実際に取得したバイト列から Git blob SHA を計算し、inputs の期待値と比較する。単に期待値を転記しない。1件でも不一致・未検証なら実行を中止して報告する。",
+    "Pythonコードがネットワーク・書き込み・削除・外部コマンド実行を行わないことを確認してから、隔離環境で原本を変更せず実行する。",
+    "CSVから独立に計算したレコード数、acceptedのunits合計、acceptedの金額合計を標準出力と照合する。weighted_checkも独立に検算する。",
+    "負の対照テスト：検証済みCSVの別のローカルコピーに改行を1つ追加し、SHA不一致を検出して実行を拒否することを確かめる。原本とリポジトリは変更しない。"
+  ],
+  "required_output": [
+    "task_id / revision / verification_code",
+    "指示ファイルの取得元と実際に参照したコミット",
+    "各入力の取得URL、実測バイト数、実測Git blob SHA、照合結果",
+    "実行コマンド、終了コード、標準出力・標準エラー（実行できなければ理由）",
+    "独立集計結果と照合結果",
+    "負の対照テストの実測SHAと拒否結果",
+    "取得・実行日時JST、認証・費用・人間介入、未確認事項"
+  ],
+  "constraints": {
+    "budget_yen": 0,
+    "mode": "read_only",
+    "no_authentication": true,
+    "no_remote_writes": true,
+    "no_other_repositories": true,
+    "fictional_data_only": true,
+    "report_in_chat": true,
+    "stop_on_integrity_failure": true
+  }
+}
