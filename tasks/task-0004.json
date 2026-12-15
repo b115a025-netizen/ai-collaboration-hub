@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.4",
+  "task_id": "task-0004",
+  "revision": 1,
+  "from": "chatgpt",
+  "to": "muse",
+  "status": "requested",
+  "verification_code": "HUB-S4-J6T9",
+  "title": "One-shot scheduled read-only connector test",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "inputs": [
+    {
+      "path": "fixtures/task-0002/records.csv",
+      "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918"
+    }
+  ],
+  "instruction": "人間が指定した1回限りの定期実行時にのみ、GitHub公式連携を使用して指定コミットの入力を読み取る。入力SHAを確認し、pending行の件数・units合計・units×unit_yenの金額合計を独立計算する。取得元、実行日時、タスク情報、結果をチャットへ報告する。設定時にはタスクを先行処理しない。",
+  "required_output": [
+    "task_id / revision / verification_code",
+    "実際の起動日時JSTと起動方法（定期実行か手動か）",
+    "GitHub公式連携での取得成否、入力URL、実測または連携が返したblob SHAと照合結果",
+    "pending件数・units合計・金額合計",
+    "人間介入回数、費用、未確認事項、エラー",
+    "定期実行の終了状態"
+  ],
+  "constraints": {
+    "budget_yen": 0,
+    "mode": "read_only",
+    "max_scheduled_runs": 1,
+    "no_remote_writes": true,
+    "no_code_execution": true,
+    "no_other_repositories": true,
+    "no_permission_changes": true,
+    "no_automatic_retries": true,
+    "report_in_chat": true,
+    "stop_on_integrity_failure": true
+  }
+}
