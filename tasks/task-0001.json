@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "task_id": "task-0001",
+  "revision": 1,
+  "from": "chatgpt",
+  "to": "muse",
+  "status": "requested",
+  "verification_code": "HUB-R1-K7M4",
+  "title": "Read-only GitHub interoperability test",
+  "instruction": "指定リポジトリのPROTOCOL.mdとfixtures/sample.csv、fixtures/check_sample.pyを取得する。CSVを独立に集計し、可能ならPythonを隔離された環境で実行して照合する。コードの内容を確認し、安全に実行できなければ実行しない。",
+  "inputs": [
+    "PROTOCOL.md",
+    "fixtures/sample.csv",
+    "fixtures/check_sample.py"
+  ],
+  "required_output": [
+    "task_id / revision / verification_code",
+    "取得できた各ファイルのURL",
+    "CSVの行数（ヘッダー除外）、全金額合計、complete件数、complete金額合計",
+    "Python実行の成否と実際の出力（未実行なら理由）",
+    "認証・費用・人間介入の有無",
+    "取得・実行日時（JST）"
+  ],
+  "constraints": {
+    "budget_yen": 0,
+    "mode": "read_only",
+    "no_authentication": true,
+    "no_remote_writes": true,
+    "no_other_repositories": true,
+    "fictional_data_only": true,
+    "report_in_chat": true
+  },
+  "history": [
+    {
+      "actor": "chatgpt",
+      "action": "created",
+      "note": "Initial read-only sandbox task"
+    }
+  ]
+}
