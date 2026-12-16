@@ -1,0 +1,28 @@
+name: Hub repair sandbox v0.7
+on:
+  push:
+    branches: [sandbox-v07]
+    paths:
+      - 'sandbox/task-0006/**'
+permissions:
+  contents: read
+jobs:
+  repair-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Load pinned validator and self-test
+        shell: bash
+        run: |
+          set -o pipefail
+          git show fa9ca3272f18f294c7581c2bcab80ac5e1bdce79:validation/repair_v07.py > "$RUNNER_TEMP/repair_v07.py"
+          python3 "$RUNNER_TEMP/repair_v07.py" --self-test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validate revision and emit decision
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 "$RUNNER_TEMP/repair_v07.py" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
