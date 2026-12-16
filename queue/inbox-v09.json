@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.9",
+  "queue_id": "sandbox-queue-02",
+  "mode": "read_only",
+  "max_selected_tasks": 1,
+  "allowed_operations": [
+    "sum_yen_by_status"
+  ],
+  "ledger_ref": {
+    "commit": "2d60f7bccd488a59177b3d8714a7768df968db16",
+    "path": "queue/closed-v09.json",
+    "git_blob_sha": "8720c4856b2b39800991b795ae1f80213a514c1f"
+  },
+  "entries": [
+    {
+      "entry_id": "e01",
+      "task_id": "task-0007",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "count_by_status",
+      "task_ref": {
+        "commit": "fe9661660403dfeb07ce43f3b371e65befb7bdc6",
+        "path": "tasks/task-0007.json",
+        "git_blob_sha": "ef3d428a6fa93f46a56e073e277543246cd56c57"
+      }
+    },
+    {
+      "entry_id": "e02",
+      "task_id": "task-0009",
+      "revision": 1,
+      "assignee": "chatgpt",
+      "state": "requested",
+      "operation": "sum_yen_by_status"
+    },
+    {
+      "entry_id": "e03",
+      "task_id": "task-0008",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "sum_yen_by_status",
+      "task_ref": {
+        "commit": "68cab109823028611d893e61ea881b349d666d74",
+        "path": "tasks/task-0008.json",
+        "git_blob_sha": "a9e3d2f4861f6d24a57fc8d23b1ba4ed85a1751a"
+      }
+    },
+    {
+      "entry_id": "e04",
+      "task_id": "task-0008",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "sum_yen_by_status",
+      "task_ref": {
+        "commit": "68cab109823028611d893e61ea881b349d666d74",
+        "path": "tasks/task-0008.json",
+        "git_blob_sha": "a9e3d2f4861f6d24a57fc8d23b1ba4ed85a1751a"
+      }
+    },
+    {
+      "entry_id": "e05",
+      "task_id": "task-0010",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "not_allowed_test_fixture"
+    }
+  ],
+  "note": "e02 and e05 are inert exclusion-test entries without task references. e01 is intentionally stale; the closed ledger takes precedence. e03/e04 are identical task references."
+}
