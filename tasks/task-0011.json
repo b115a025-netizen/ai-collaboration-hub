@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0-pilot",
+  "task_id": "task-0011",
+  "revision": 1,
+  "verification_code": "HUB-P11-W6K3",
+  "assignee": "muse",
+  "operation": "design_weekly_csv_tests",
+  "input": {
+    "commit": "5f226961f8d726ece24211f57de3ff066b71693d",
+    "path": "pilot/ai-watcher/sample_news.csv",
+    "git_blob_sha": "ff200f10b11651ba6c8c300654c02b0935f1b0ef"
+  },
+  "goal": "AI Watcherの週次集計機能の試験設計。現行製品とは独立した架空データ上の仕様案であり、互換性は未確認。",
+  "rules": [
+    "対象期間は2026-12-07から2026-12-13までの両端を含む7日間。published_dateを使用する。",
+    "対象期間内でarticle_idが同一かつ内容が同一の行は1件と数える。内容が矛盾する重複や不正な日付はエラーとして停止する。",
+    "対象期間内のユニーク記事をkeyword別および全体で集計する。",
+    "空データは正常な0件とするが、取得失敗は0件として扱わない。"
+  ],
+  "output": {
+    "branch": "sandbox-v07",
+    "path": "pilot/ai-watcher/task-0011-rev1.json",
+    "operation": "create_only",
+    "required_fields": [
+      "task_id",
+      "revision",
+      "verification_code",
+      "input_blob_sha",
+      "period_start",
+      "period_end",
+      "expected_counts_by_keyword",
+      "expected_unique_total",
+      "test_cases",
+      "limitations"
+    ],
+    "test_cases_minimum": 5
+  },
+  "constraints": {
+    "budget_yen": 0,
+    "max_tasks": 1,
+    "require_human_approval_for_write": true,
+    "max_remote_writes": 1,
+    "no_overwrite": true,
+    "no_main_changes": true,
+    "no_merge": true,
+    "no_other_repositories": true,
+    "no_code_execution": true,
+    "no_external_url_access": true,
+    "no_publication": true,
+    "no_secrets": true,
+    "no_automatic_retries": true
+  },
+  "instruction": "入力SHAを照合し、規則をもとに集計期待値とテストケースをJSONで設計する。ケースには正常、完全重複、期間境界、矛盾重複、取得失敗を含める。各ケースの入力条件と期待結果を明示。実装コードは書かない。成果物全文を人間に提示し、明示承認を得た後だけ指定パスに新規登録する。エラー時は停止。記事作成・note投稿は今回の範囲外。"
+}
