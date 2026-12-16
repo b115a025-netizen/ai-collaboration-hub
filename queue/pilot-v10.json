@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0-pilot",
+  "queue_id": "pilot-001",
+  "mode": "approval_required",
+  "max_selected_tasks": 1,
+  "allowed_operations": [
+    "design_weekly_csv_tests"
+  ],
+  "entries": [
+    {
+      "entry_id": "p01",
+      "task_id": "task-0008",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "closed",
+      "review": "reviews/task-0008-rev1.md"
+    },
+    {
+      "entry_id": "p02",
+      "task_id": "task-0011",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "design_weekly_csv_tests",
+      "task_ref": {
+        "commit": "10355b60b98825d712d0a6c0726986ea0f466d02",
+        "path": "tasks/task-0011.json",
+        "git_blob_sha": "eb781d7ba9d047af9b19878e66f63d2a6292e2ce"
+      }
+    }
+  ]
+}
