@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.8-experiment",
+  "queue_id": "sandbox-queue-01",
+  "mode": "read_only",
+  "max_selected_tasks": 1,
+  "allowed_operations": [
+    "count_by_status"
+  ],
+  "entries": [
+    {
+      "task_id": "task-0006",
+      "revision": 2,
+      "assignee": "muse",
+      "state": "closed",
+      "review": "reviews/task-0006-rev2.md"
+    },
+    {
+      "task_id": "task-0007",
+      "revision": 1,
+      "assignee": "muse",
+      "state": "requested",
+      "operation": "count_by_status",
+      "task_ref": {
+        "commit": "fe9661660403dfeb07ce43f3b371e65befb7bdc6",
+        "path": "tasks/task-0007.json",
+        "git_blob_sha": "ef3d428a6fa93f46a56e073e277543246cd56c57"
+      }
+    }
+  ]
+}
