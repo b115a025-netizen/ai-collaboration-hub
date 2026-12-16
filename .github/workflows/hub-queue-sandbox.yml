@@ -1,0 +1,24 @@
+name: Hub queue sandbox v0.9
+on:
+  push:
+    branches: [sandbox-v07]
+    paths:
+      - '.github/workflows/hub-queue-sandbox.yml'
+permissions:
+  contents: read
+jobs:
+  queue-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run pinned queue gate
+        shell: bash
+        run: |
+          set -o pipefail
+          git show eef130e983dd2058664b2cb6ad22dee0e0a8d1ed:validation/queue_v09.py > "$RUNNER_TEMP/queue_v09.py"
+          python3 "$RUNNER_TEMP/queue_v09.py" --self-test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 "$RUNNER_TEMP/queue_v09.py" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
