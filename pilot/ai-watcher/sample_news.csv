@@ -1,0 +1,8 @@
+article_id,published_date,keyword,title,url
+N01,2026-12-07,AI,架空ニュースA,https://example.invalid/a
+N02,2026-12-08,robotics,架空ニュースB,https://example.invalid/b
+N01,2026-12-07,AI,架空ニュースA,https://example.invalid/a
+N03,2026-12-10,AI,架空ニュースC,https://example.invalid/c
+N04,2026-12-13,robotics,架空ニュースD,https://example.invalid/d
+N05,2026-12-14,AI,架空ニュースE,https://example.invalid/e
+N06,2026-12-06,AI,架空ニュースF,https://example.invalid/f
