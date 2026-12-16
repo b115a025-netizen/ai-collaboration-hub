@@ -1,0 +1,12 @@
+{
+  "task_id": "task-0006",
+  "revision": 2,
+  "verification_code": "HUB-REPAIR6-T3K8",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "input_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918",
+  "accepted_lotus_count": 2,
+  "accepted_lotus_units": 3,
+  "accepted_lotus_total_yen": 1510,
+  "status": "submitted",
+  "previous_blob_sha": "e3b08a6b44dc297b2126d955a8204a131fc63967"
+}
