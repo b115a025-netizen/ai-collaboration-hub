@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.6",
+  "task_id": "task-0005",
+  "revision": 1,
+  "from": "chatgpt",
+  "to": "muse",
+  "status": "requested",
+  "verification_code": "HUB-CI5-L4N7",
+  "title": "Machine-verified single-file submission",
+  "input_commit": "af0895c08552e590bad3579c6b04853a900d796b",
+  "inputs": [
+    {
+      "path": "fixtures/task-0002/records.csv",
+      "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918"
+    }
+  ],
+  "instruction": "公式GitHub連携で指定コミットからCSVを取得し、SHAを照合する。status=accepted かつ group=cedar の行だけを対象として、件数・units合計・units×unit_yenの合計を計算する。成果物の内容と対象パスを提示し、人間の明示承認を得てから、指定ファイルを1回だけ新規作成する。既存PROTOCOL.mdの例外は承認済みのこの1ファイルに限る。GitHub Actionsで検証されるため、成功と失敗を区別して報告する。",
+  "output": {
+    "path": "deliverables/task-0005-rev1.json",
+    "branch": "main",
+    "operation": "create_only",
+    "required_fields": [
+      "task_id",
+      "revision",
+      "verification_code",
+      "input_commit",
+      "input_blob_sha",
+      "accepted_cedar_count",
+      "accepted_cedar_units",
+      "accepted_cedar_total_yen",
+      "status"
+    ],
+    "status_value": "submitted"
+  },
+  "constraints": {
+    "budget_yen": 0,
+    "maximum_remote_writes": 1,
+    "require_human_approval_for_write": true,
+    "no_overwrite": true,
+    "no_other_paths": true,
+    "no_other_repositories": true,
+    "no_permission_changes": true,
+    "no_secrets": true,
+    "no_personal_or_business_data": true,
+    "no_code_execution": true,
+    "no_automatic_retries": true
+  },
+  "required_report": [
+    "取得元・SHA照合結果",
+    "承認回数",
+    "成果物URL・コミットSHA",
+    "Actionsの状態（確認可能な場合のみ）",
+    "費用・失敗・未確認事項"
+  ],
+  "failure_policy": "取得・照合・承認・新規作成のいずれかが失敗した場合は停止する。既存ファイルは上書きしない。Actions失敗時も修正や再試行は別途承認を得るまで行わない。"
+}
