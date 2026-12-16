@@ -1,0 +1,5 @@
+# task-0012 revision 1 implementation review
+
+Decision: revision requested; not ready for production integration.
+
+Source blob f957a665c825464dc66f779b3a7bfcfbbbc3f2a3 was fetched directly, inspected, reproduced locally and verified with git hash-object before execution. The submission diff from 89b8d05dfc241415ecd388eb456a07948bbf79ec showed exactly one added Python file; main unchanged. Local subprocess tests against synthetic data: 21/22 passed. All seven original design categories passed. Additional tests covered header/row lengths, blank fields, invalid UTF-8, invalid dates and periods, outside-range conflicts, case sensitivity and quoted commas. One negative case failed: unquoted title `a"b` was accepted by csv.reader(strict=True), producing exit 0 and a normal JSON result. For this prototype, a quote inside a non-quoted field is explicitly malformed CSV and must be rejected. Valid quoted commas, doubled quotes and multiline quoted fields must remain accepted. No external requests or product integration were performed. Code execution was performed by ChatGPT, not attested for Muse. Keep original source unchanged.
