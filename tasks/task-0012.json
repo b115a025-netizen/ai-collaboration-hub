@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0-pilot",
+  "task_id": "task-0012",
+  "revision": 1,
+  "assignee": "muse",
+  "operation": "implement_weekly_csv_prototype",
+  "verification_code": "HUB-P12-D8R5",
+  "goal": "Create a standalone Python 3 standard-library prototype for weekly news aggregation, synthetic inputs only. No change to existing AI Watcher.",
+  "inputs": [
+    {
+      "commit": "5f226961f8d726ece24211f57de3ff066b71693d",
+      "path": "pilot/ai-watcher/sample_news.csv",
+      "git_blob_sha": "ff200f10b11651ba6c8c300654c02b0935f1b0ef"
+    },
+    {
+      "commit": "6e3ecdd6c808b1f02497d402fbe6e857e2794534",
+      "path": "pilot/ai-watcher/task-0011-rev1.json",
+      "git_blob_sha": "0506dda9fb6a916087a9c2c4a90e1dbfe9ac100d"
+    },
+    {
+      "commit": "6e3ecdd6c808b1f02497d402fbe6e857e2794534",
+      "path": "reviews/task-0011-rev1.md",
+      "git_blob_sha": "6b44ed9941f8240652a112b50a26bab5f15dae28"
+    }
+  ],
+  "specification": {
+    "cli": "python3 weekly_summary.py INPUT_CSV START_DATE END_DATE",
+    "header": [
+      "article_id",
+      "published_date",
+      "keyword",
+      "title",
+      "url"
+    ],
+    "date_format": "YYYY-MM-DD (strict ISO calendar date), both boundaries inclusive; require end >= start and exactly 7 inclusive calendar days",
+    "validation": "Read UTF-8 CSV using csv module, exact header order, exactly five fields per data row, no blank required fields (all five required); validate dates in all rows before filtering. Reject malformed CSV and empty byte file; header-only valid CSV returns zero. Reject conflicting duplicate article_id among in-range rows; identical five-field in-range rows count once. Do not normalize keywords or access URLs. Out-of-range well-formed rows are ignored, including duplicate conflicts only outside the range.",
+    "success": "Exit 0; stdout exactly one JSON object with period_start, period_end, counts_by_keyword, unique_total; no additional text; stderr empty; counts are integers and empty mapping is {}.",
+    "failure": "Exit nonzero; stdout empty; stderr concise error message. Missing/unreadable file, invalid UTF-8, bad header/row, invalid date/period, conflicting in-range duplicates are failures. Do not output partial result.",
+    "limits": "Local input file only; no network, subprocess, shell, eval/exec, file writes, dependencies, credentials, or telemetry. Do not execute URL content."
+  },
+  "output": {
+    "branch": "sandbox-v07",
+    "path": "pilot/ai-watcher/weekly_summary.py",
+    "operation": "create_only"
+  },
+  "constraints": {
+    "budget_yen": 0,
+    "max_tasks": 1,
+    "require_human_approval_for_write": true,
+    "max_remote_writes": 1,
+    "no_overwrite": true,
+    "no_main_changes": true,
+    "no_merge": true,
+    "no_other_repositories": true,
+    "no_external_url_access": true,
+    "no_publication": true,
+    "no_secrets": true,
+    "no_automatic_retries": true,
+    "no_code_execution": true
+  },
+  "instruction": "公式連携で指定入力のSHAを照合し、確定仕様に従う単体Pythonソースのみを作成する。設計JSONの曖昧な部分は今回の仕様を優先。今回はMuse側のコード実行を行わず、実行済みと報告しない。提出前にソース全文・パス・ブランチを人間に提示し、明示承認後に1回だけ新規作成する。レビュー・テスト実行はChatGPT側で別途実施する。既存ファイルや本番商品は変更しない。失敗時停止。"
+}
