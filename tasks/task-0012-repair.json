@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0-pilot",
+  "task_id": "task-0012",
+  "revision": 2,
+  "assignee": "muse",
+  "operation": "repair_weekly_csv_prototype",
+  "verification_code": "HUB-P12-R2-K6V4",
+  "inputs": [
+    {
+      "commit": "a4db260764b7e951a52189abae3f1677fea9bc36",
+      "path": "pilot/ai-watcher/weekly_summary.py",
+      "git_blob_sha": "f957a665c825464dc66f779b3a7bfcfbbbc3f2a3"
+    },
+    {
+      "commit": "a4db260764b7e951a52189abae3f1677fea9bc36",
+      "path": "reviews/task-0012-rev1.md",
+      "git_blob_sha": "05b4718ac45bfc1f7e0e667d3bfb9e12632ef15a"
+    },
+    {
+      "commit": "be4bae2c4f60c9d733849b7fb7398e8546312a17",
+      "path": "tasks/task-0012.json",
+      "git_blob_sha": "77aef52fa531421a4d53bad86d87758b44dfb3ac"
+    }
+  ],
+  "instruction": "初版の仕様を維持し、レビューの不正CSV検出漏れを修正する。非引用フィールド内の裸の二重引用符はエラーとし、正当な引用フィールド内のカンマ、二重引用符のエスケープ、改行、LF/CRLFは受理する。引用フィールドの閉じ引用符の後に区切り・行末・EOF以外があれば拒否。初版のファイルは変更せず、指定された修正版を作成する。今回もコードを実行せず、全文と書き込み先を人間に提示し、明示承認後だけ新規作成。独立テストはChatGPTが行う。",
+  "output": {
+    "branch": "sandbox-v07",
+    "path": "pilot/ai-watcher/weekly_summary_rev2.py",
+    "operation": "create_only"
+  },
+  "constraints": {
+    "budget_yen": 0,
+    "max_tasks": 1,
+    "max_remote_writes": 1,
+    "require_human_approval_for_write": true,
+    "no_overwrite": true,
+    "no_main_changes": true,
+    "no_merge": true,
+    "no_other_repositories": true,
+    "no_code_execution": true,
+    "no_external_url_access": true,
+    "no_publication": true,
+    "no_secrets": true,
+    "no_automatic_retries": true
+  }
+}
