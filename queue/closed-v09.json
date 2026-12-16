@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.9",
+  "closed": [
+    {
+      "task_id": "task-0006",
+      "revision": 2,
+      "review": "reviews/task-0006-rev2.md"
+    },
+    {
+      "task_id": "task-0007",
+      "revision": 1,
+      "review": "reviews/task-0007-rev1.md"
+    }
+  ]
+}
