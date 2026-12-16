@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.8-experiment",
+  "task_id": "task-0007",
+  "revision": 1,
+  "verification_code": "HUB-Q7-F2D9",
+  "assignee": "muse",
+  "operation": "count_by_status",
+  "input": {
+    "commit": "af0895c08552e590bad3579c6b04853a900d796b",
+    "path": "fixtures/task-0002/records.csv",
+    "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918"
+  },
+  "output_fields": [
+    "task_id",
+    "revision",
+    "verification_code",
+    "counts_by_status",
+    "units_by_status",
+    "input_blob_sha"
+  ],
+  "constraints": {
+    "read_only": true,
+    "budget_yen": 0,
+    "no_code_execution": true,
+    "no_remote_writes": true,
+    "no_other_repositories": true,
+    "max_tasks": 1
+  },
+  "instruction": "指定されたCSVのstatus別のレコード数とunits合計を集計し、チャットに報告する。原本のSHAが一致しなければ停止。"
+}
