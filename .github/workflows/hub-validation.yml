@@ -1,0 +1,27 @@
+name: Hub validation v0.6
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout exact event commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validator self-tests
+        run: |
+          set -o pipefail
+          python3 validation/verify.py --self-test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Validate committed submissions
+        run: |
+          set -o pipefail
+          python3 validation/verify.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
