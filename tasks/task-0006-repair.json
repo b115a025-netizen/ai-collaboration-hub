@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "field": "accepted_lotus_total_yen",
+      "reason": "value_or_type_mismatch"
+    }
+  ],
+  "failed_blob_sha": "e3b08a6b44dc297b2126d955a8204a131fc63967",
+  "failed_commit": "6edc36ef354d321b6ac4b713eb91020be3160874",
+  "failed_revision": 1,
+  "max_repair_attempts": 1,
+  "next_revision": 2,
+  "repair_path": "sandbox/task-0006/rev2.json",
+  "status": "revision_requested",
+  "task_id": "task-0006",
+  "task_commit": "d60e55a74631bbccc4e140d785b9cbb98e99d25f",
+  "task_path": "tasks/task-0006.json",
+  "failed_run_id": 49694088669,
+  "branch": "sandbox-v07",
+  "instruction": "指定のタスク原本と入力CSVを公式GitHub連携で取得し、SHAを照合する。不合格のrev1を参照して原因を説明し、入力から独立再計算する。rev2はタスクの必須項目を維持し、revision=2、previous_blob_sha=failed_blob_shaを追加する。成果物の全内容・対象パス・ブランチを人間に示し、承認後に新規作成を1回だけ実行する。rev1や他のファイル、mainは変更しない。書き込み失敗またはCI不合格時は停止し、追加試行しない。費用0円。",
+  "approval_required": true
+}
