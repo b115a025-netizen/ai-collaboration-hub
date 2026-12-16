@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.9",
+  "task_id": "task-0008",
+  "revision": 1,
+  "verification_code": "HUB-Q8-R7C2",
+  "assignee": "muse",
+  "operation": "sum_yen_by_status",
+  "input": {
+    "commit": "af0895c08552e590bad3579c6b04853a900d796b",
+    "path": "fixtures/task-0002/records.csv",
+    "git_blob_sha": "82b22d6a854a9234184a437c86d6e076e4002918"
+  },
+  "output_fields": [
+    "task_id",
+    "revision",
+    "verification_code",
+    "input_blob_sha",
+    "amount_yen_by_status",
+    "total_yen"
+  ],
+  "constraints": {
+    "read_only": true,
+    "budget_yen": 0,
+    "no_code_execution": true,
+    "no_remote_writes": true,
+    "no_other_repositories": true,
+    "max_tasks": 1
+  },
+  "instruction": "固定されたCSVからstatus別のunits×unit_yen合計と全体合計を独立計算する。SHA不一致なら停止する。"
+}
