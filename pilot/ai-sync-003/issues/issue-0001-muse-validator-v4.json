@@ -1,0 +1,27 @@
+{
+  "issue_id": "issue-0001",
+  "artifact_id": "validator",
+  "target_sha256": "b9d4e0b91ed6e6ed6d3bd56f8981311b89eddbe40fb4e984df7698e8331c5965",
+  "finder": "muse",
+  "created_at": "2026-12-23T21:05:00+09:00",
+  "status": "open",
+  "summary": "validator v4 self-attack findings (3), reproduced locally",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "high",
+      "title": "depends_on numeric element raises TypeError instead of error listing; trusted.agents list-of-lists likewise. Full input type validation not yet achieved."
+    },
+    {
+      "id": 2,
+      "severity": "high",
+      "title": "Without definition_refs, a tampered definition with recomputed definition_sha passes. External reference check is optional."
+    },
+    {
+      "id": 3,
+      "severity": "medium",
+      "title": "deliverable_sha as number 123 passes through to completed. No 64-hex format validation."
+    }
+  ],
+  "note": "Shared via sync area per AMENDMENT-001. No existing files overwritten."
+}
