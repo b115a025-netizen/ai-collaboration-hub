@@ -1,0 +1,15 @@
+{
+  "artifact_id": "validator",
+  "version": 2,
+  "parent_event_id": "0001-muse",
+  "file": "artifacts/validator/validator_v4.py",
+  "sha256": "b9d4e0b91ed6e6ed6d3bd56f8981311b89eddbe40fb4e984df7698e8331c5965",
+  "bytes": 16013,
+  "test_file": "artifacts/validator/test_validator_v4.py",
+  "test_sha256": "b1ac2bd44a9902aeb35eeee9793a1af2f056ee52b9935da53190569fcd5ff813",
+  "test_bytes": 13604,
+  "author": "muse",
+  "created_at": "2026-12-23T15:20:00+09:00",
+  "supersedes": "88d1559c14510874f5a2d4cdddfb307ea49967a55e089a7b10eb129c5dca9bbe",
+  "summary": "validator v4 for req-0002: definition_sha required + external ref, agents required, task-specific output paths, deliverable_sha required in review/final. 53 tests passed."
+}
