@@ -1,0 +1,346 @@
+"""Synthetic tests for integration_v2: v1-equivalent 13 + v2 regressions.
+No network, no writes outside temp dirs."""
+import hashlib, json, os, random, tempfile, threading, unittest
+from datetime import datetime, timezone
+
+from integration_v2 import IntegrationPipeline
+from monitor_reliability_rev4 import Monitor
+from supervisor_p1_rev2 import Scope, Supervisor
+from validator_v5_rev2 import fingerprint
+
+HEAD, TREE, BLOB = "f"*40, "c"*40, "b"*40
+INCIDENT, REF = "a"*64, "refs/heads/sandbox-v07"
+PATH = "pilot/ai-sync-004/integration_v2.py"
+SCOPE = Scope("b115a025-netizen/ai-collaboration-hub", REF, PATH,
+              "create_new_file")
+FILES = {PATH: b"synthetic artifact\n"}
+MANIFEST = [{"path": PATH, "length": len(FILES[PATH]),
+             "sha256": hashlib.sha256(FILES[PATH]).hexdigest()}]
+NOW = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
+AUTH = {"requested": "chatgpt", "claimed": "muse", "submitted": "muse"}
+
+
+class Clock:
+    def __init__(self): self.now = 1_000_000.0
+    def __call__(self): return self.now
+
+
+class ReplayStore:
+    def __init__(self): self.claimed, self.lock = set(), threading.Lock()
+    def claim_nonce(self, nonce):
+        with self.lock:
+            if nonce in self.claimed: return False
+            self.claimed.add(nonce); return True
+
+
+def events(prefix="ev", task="task-1", **sub_over):
+    root = {"event_id": f"{prefix}-1", "parent_event_id": None,
+            "parent_fingerprint": None, "task_id": task,
+            "actor": "chatgpt", "recipient": "muse", "owner": "muse",
+            "reviewer": None, "artifact_sha256": "b"*64,
+            "base_commit": HEAD, "timestamp": "2027-01-01T11:00:00+00:00",
+            "schema_version": 5, "idempotency_key": f"{prefix}-k1",
+            "state": "requested", "repair_round": 0, "manifest": None,
+            "expires_at": None}
+    claimed = dict(root, event_id=f"{prefix}-2",
+                   parent_event_id=f"{prefix}-1",
+                   parent_fingerprint=fingerprint(root), actor="muse",
+                   recipient="chatgpt", state="claimed",
+                   idempotency_key=f"{prefix}-k2",
+                   timestamp="2027-01-01T11:05:00+00:00",
+                   expires_at="2027-01-01T13:00:00+00:00")
+    submitted = dict(claimed, event_id=f"{prefix}-3",
+                     parent_event_id=f"{prefix}-2",
+                     parent_fingerprint=fingerprint(claimed),
+                     state="submitted", idempotency_key=f"{prefix}-k3",
+                     manifest=MANIFEST,
+                     artifact_sha256=fingerprint(MANIFEST),
+                     timestamp="2027-01-01T11:10:00+00:00",
+                     expires_at=None)
+    submitted.update(sub_over)
+    return root, claimed, submitted
+
+
+def observation(status=200, body=None, entries=None):
+    if body is None:
+        entries = entries or ["pilot/ai-sync-004/request.md"]
+        body = json.dumps({"commit": HEAD, "tree": TREE,
+                           "truncated": False,
+                           "entries": [{"path": p, "sha": BLOB}
+                                       for p in entries]})
+    return {"status_code": status, "body": body, "timestamp": "t",
+            "ref": REF, "expected_commit": HEAD, "expected_tree": TREE}
+
+
+class Harness:
+    def __init__(self, test, attest=True, sink=None):
+        self.dir = tempfile.TemporaryDirectory()
+        test.addCleanup(self.dir.cleanup)
+        monitor = Monitor(os.path.join(self.dir.name, "s.json"))
+        monitor.initialize(lambda a, c: True)
+        self.clock = Clock()
+        self.supervisor = Supervisor(verifier=lambda c: True,
+                                     replay_store=ReplayStore(),
+                                     clock=self.clock)
+        self.pipe = IntegrationPipeline(monitor, self.supervisor, SCOPE,
+                                        HEAD, INCIDENT, record_sink=sink)
+        self._nonce = 0
+        if attest:
+            assert self.attest()
+
+    def attest(self):
+        self._nonce += 1
+        return self.pipe.attest({
+            "kind": "fresh_attestation",
+            "session_id": self.supervisor.session_id, "head": HEAD,
+            "scope": SCOPE.as_dict(), "incident_fingerprint": INCIDENT,
+            "reconciled_incidents": [INCIDENT],
+            "monitor_status": "healthy",
+            "nonce": f"nonce-{self._nonce:020d}",
+            "expires_at": self.clock.now + 60})
+
+    def run(self, obs=None, ev=None, files=None, auth=None):
+        root, claimed, submitted = ev or events()
+        return self.pipe.run(
+            observation=obs or observation(), root=root, claimed=claimed,
+            submitted=submitted,
+            artifact_files=FILES if files is None else files,
+            permitted_paths={PATH},
+            authenticated_actors=AUTH if auth is None else auth, now=NOW)
+
+
+class V1EquivalentTests(unittest.TestCase):
+    def test_happy_path(self):
+        h = Harness(self); r = h.run()
+        self.assertEqual((r.status, r.stage), ("recorded", "record"))
+        self.assertEqual(r.record["human_final_approval"],
+                         "pending_after_independent_review")
+        self.assertEqual(len(h.pipe.records), 1)
+        self.assertFalse(r.supervisor_latched)
+
+    def test_fetch_failure_denies_and_latches(self):
+        h = Harness(self)
+        r = h.run(obs=observation(status=429, body=""))
+        self.assertEqual((r.status, r.stage), ("denied", "detect"))
+        self.assertTrue(r.supervisor_latched)
+        r2 = h.run()
+        self.assertEqual((r2.status, r2.stage), ("denied", "permit"))
+        self.assertTrue(r2.pending_retry)
+
+    def test_validation_failure_then_corrected_same_head(self):
+        h = Harness(self)
+        r = h.run(files={PATH: b"tampered"})
+        self.assertEqual((r.status, r.stage), ("denied", "validate"))
+        self.assertFalse(r.permit_spent)
+        self.assertTrue(r.pending_retry)
+        # v2: corrected retry at SAME head (monitor unchanged) succeeds.
+        r2 = h.run()
+        self.assertEqual(r2.status, "recorded")
+        self.assertEqual(r2.record["monitor_status"], "unchanged_retry")
+
+    def test_no_attestation_no_permit(self):
+        h = Harness(self, attest=False)
+        r = h.run()
+        self.assertEqual((r.status, r.stage), ("denied", "permit"))
+        self.assertEqual(h.pipe.records, [])
+
+    def test_duplicate_once(self):
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        self.assertEqual(h.run().status, "duplicate")
+        self.assertEqual(len(h.pipe.records), 1)
+
+    def test_concurrent_duplicate_one_record(self):
+        h = Harness(self); results = []
+        ts = [threading.Thread(target=lambda: results.append(h.run().status))
+              for _ in range(8)]
+        for t in ts: t.start()
+        for t in ts: t.join()
+        self.assertEqual(results.count("recorded"), 1)
+        self.assertEqual(len(h.pipe.records), 1)
+
+    def test_unchanged_no_work(self):
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        ev = events("eu", "task-u")
+        self.assertEqual(h.run(ev=ev).status, "no_work")
+
+    def test_wrong_actor_denied(self):
+        h = Harness(self)
+        r = h.run(auth=dict(AUTH, submitted="chatgpt"))
+        self.assertEqual((r.status, r.stage), ("denied", "validate"))
+
+    def test_scope_binding_denied(self):
+        h = Harness(self)
+        r = h.run(files={"pilot/ai-sync-004/other.py": b"x"})
+        self.assertEqual((r.status, r.stage), ("denied", "binding"))
+        self.assertFalse(r.permit_spent)
+
+    def test_malformed_submitted_denies(self):
+        h = Harness(self)
+        root, claimed, submitted = events()
+        r = h.run(ev=(root, claimed, dict(submitted, event_id=["x"])))
+        self.assertEqual(r.status, "denied")
+
+    def test_ref_mismatch_denied(self):
+        h = Harness(self)
+        obs = observation(); obs["ref"] = "refs/heads/main"
+        self.assertEqual(h.run(obs=obs).stage, "binding")
+
+    def test_existing_path_denied(self):
+        h = Harness(self)
+        r = h.run(obs=observation(entries=[PATH]))
+        self.assertEqual((r.status, r.stage), ("denied", "detect"))
+        self.assertFalse(r.permit_spent)
+
+    def test_record_sink_failure_no_retry(self):
+        def bad(record): raise OSError("disk full")
+        h = Harness(self, sink=bad)
+        r = h.run()
+        self.assertEqual((r.status, r.stage), ("denied", "record"))
+        self.assertTrue(r.permit_spent)
+        self.assertEqual(h.run().status, "duplicate")
+
+
+class V2RegressionTests(unittest.TestCase):
+    def test_permit_denied_same_head_recovery(self):
+        # Fix 1: latched/no-attestation changed, re-attest, SAME head.
+        h = Harness(self, attest=False)
+        r = h.run()
+        self.assertEqual((r.status, r.stage), ("denied", "permit"))
+        self.assertTrue(r.pending_retry)
+        self.assertEqual(len(h.pipe.status()["pending_retries"]), 1)
+        assert h.attest()
+        r2 = h.run()  # identical observation; monitor says unchanged
+        self.assertEqual(r2.status, "recorded")
+        self.assertEqual(r2.record["monitor_status"], "unchanged_retry")
+        self.assertEqual(h.pipe.status()["pending_retries"], [])
+        self.assertEqual(h.run().status, "duplicate")
+        self.assertEqual(len(h.pipe.records), 1)
+
+    def test_retry_bounded_exhaustion(self):
+        h = Harness(self, attest=False)
+        for i in range(3):
+            r = h.run()
+            self.assertEqual((r.status, r.stage), ("denied", "permit"))
+            self.assertEqual(r.retry_attempts, i + 1)
+        self.assertFalse(r.pending_retry)  # exhausted at cap
+        self.assertEqual(h.run().status, "no_work")  # no infinite retry
+        assert h.attest()
+        self.assertEqual(h.run().status, "no_work")
+        self.assertEqual(h.pipe.records, [])
+
+    def test_attempts_cumulative_across_snapshot_changes(self):
+        h = Harness(self, attest=False)
+        a = ["pilot/ai-sync-004/request.md"]
+        b = a + ["pilot/ai-sync-004/other.md"]
+        self.assertEqual(h.run(obs=observation(entries=a)).retry_attempts, 1)
+        self.assertEqual(h.run(obs=observation(entries=b)).retry_attempts, 2)
+        r = h.run(obs=observation(entries=a))  # revert does not reset
+        self.assertEqual(r.retry_attempts, 3)
+        self.assertFalse(r.pending_retry)
+        assert h.attest()
+        self.assertEqual(h.run(obs=observation(entries=b)).status, "denied")
+        self.assertEqual(h.pipe.records, [])
+
+    def test_duplicate_fetch_failure_surfaces(self):
+        # Fix 2: processed ID + 429 -> denied(detect), not duplicate.
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        r = h.run(obs=observation(status=429, body=""))
+        self.assertEqual((r.status, r.stage), ("denied", "detect"))
+        self.assertTrue(r.supervisor_latched)
+        self.assertEqual(len(h.pipe.records), 1)
+
+    def test_duplicate_malformed_body_surfaces(self):
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        r = h.run(obs=observation(body="# not json"))
+        self.assertEqual((r.status, r.stage), ("denied", "detect"))
+
+    def test_valid_duplicate_does_not_consume_snapshot(self):
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        entries = ["pilot/ai-sync-004/request.md",
+                   "pilot/ai-sync-004/other.md"]
+        self.assertEqual(
+            h.run(obs=observation(entries=entries)).status, "duplicate")
+        # Snapshot not consumed: a new chain at same entries is changed.
+        r = h.run(obs=observation(entries=entries),
+                  ev=events("e2", "task-2"))
+        self.assertEqual(r.status, "recorded")
+        self.assertEqual(len(h.pipe.records), 2)
+
+    def test_unchanged_tick_latch_visible(self):
+        # Fix 3: no_work result + status() expose the latch.
+        h = Harness(self)
+        self.assertEqual(h.run().status, "recorded")
+        r = h.run(obs=observation(status=429, body=""),
+                  ev=events("ef", "task-f"))
+        self.assertEqual(r.status, "denied")
+        r2 = h.run(ev=events("eu", "task-u"))  # unchanged snapshot
+        self.assertEqual(r2.status, "no_work")
+        self.assertTrue(r2.supervisor_latched)
+        st = h.pipe.status()
+        self.assertTrue(st["supervisor_latched"])
+        self.assertFalse(st["supervisor_attested"])
+        self.assertEqual(st["records"], 1)
+
+    def test_pending_cleared_on_snapshot_mismatch(self):
+        h = Harness(self, attest=False)
+        self.assertTrue(h.run().pending_retry)
+        # Another chain moves the snapshot and records after attestation.
+        assert h.attest()
+        entries = ["pilot/ai-sync-004/request.md",
+                   "pilot/ai-sync-004/other.md"]
+        r = h.run(obs=observation(entries=entries),
+                  ev=events("e2", "task-2"))
+        self.assertEqual(r.status, "recorded")
+        # Original marker at new snapshot: no stale pending bypass.
+        r2 = h.run(obs=observation(entries=entries))
+        self.assertEqual(r2.status, "no_work")
+        self.assertEqual(h.pipe.status()["pending_retries"], [])
+
+    def test_fuzz_malformed_no_exception_no_record(self):
+        h = Harness(self)
+        rng = random.Random(20270101)
+        junk = [None, 0, True, [], {}, ["x"], {"a": 1}, "x", 1.5, b"\xff"]
+        for _ in range(500):
+            root, claimed, submitted = events()
+            submitted = dict(submitted)
+            submitted[rng.choice(list(submitted))] = rng.choice(junk)
+            obs = observation()
+            obs[rng.choice(list(obs))] = rng.choice(junk)
+            r = h.pipe.run(observation=obs, root=root, claimed=claimed,
+                           submitted=submitted, artifact_files=FILES,
+                           permitted_paths={PATH},
+                           authenticated_actors=AUTH, now=NOW)
+            self.assertIn(r.status,
+                          ("recorded", "denied", "duplicate", "no_work"))
+        # Fuzz may latch the supervisor but must never fabricate records
+        # beyond at most the one valid-shaped submission.
+        self.assertLessEqual(len(h.pipe.records), 1)
+
+    def test_concurrent_pending_retry_one_record(self):
+        h = Harness(self, attest=False)
+        self.assertTrue(h.run().pending_retry)
+        assert h.attest()
+        results = []
+        ts = [threading.Thread(target=lambda: results.append(h.run().status))
+              for _ in range(8)]
+        for t in ts: t.start()
+        for t in ts: t.join()
+        self.assertEqual(results.count("recorded"), 1)
+        self.assertEqual(len(h.pipe.records), 1)
+
+    def test_tampered_artifact_on_retry_denied(self):
+        h = Harness(self, attest=False)
+        h.run(); assert h.attest()
+        r = h.run(files={PATH: b"tampered"})
+        self.assertEqual((r.status, r.stage), ("denied", "validate"))
+        self.assertEqual(h.pipe.records, [])
+        self.assertEqual(h.run().status, "recorded")
+
+
+if __name__ == "__main__":
+    unittest.main()
