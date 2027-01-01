@@ -1,0 +1,245 @@
+{
+ "entries": [
+  {
+   "path": "pilot/ai-sync-004/README.md",
+   "sha": "b426117af1b3c75dcbab5a15e35281ea3d7b1f43",
+   "size": 3239
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-integration-v1.md",
+   "sha": "77b484c54300defe3904d69135e5e5a1fb1be48f",
+   "size": 3819
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-integration-v2.md",
+   "sha": "5539d4b2e3f4c6a2b4e772a524f5b30f1a5ac9da",
+   "size": 5404
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-integration-v3.md",
+   "sha": "02b090f65bd8a0431d932e96ae4ebf29168290aa",
+   "size": 6700
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-p0-rev2-p1.md",
+   "sha": "973d366a7e226ee159ed2bd3264e05bfad127310",
+   "size": 1123
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-p0-rev3-fixed-p2.md",
+   "sha": "3024542b21240e68fbc52bd5f8541153a4bd7c6a",
+   "size": 1825
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-p0-rev4-p2.md",
+   "sha": "1ae4f66a927ff2a5d1fc8aab74fd9ce57edff78a",
+   "size": 3859
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-p0.md",
+   "sha": "49cfb0e207e17f70f342fc4b47fed3f847c30e66",
+   "size": 847
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-supervisor-p3-rev2.md",
+   "sha": "42f254dcc25db7b451a63966200b455a6d7b2a10",
+   "size": 5357
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-muse-supervisor-p3.md",
+   "sha": "4bcca1aa27004def4ee8fd72ab62fa2dd5d15521",
+   "size": 4441
+  },
+  {
+   "path": "pilot/ai-sync-004/ack-scenario-operations-v1.md",
+   "sha": "a27ea9b13c71dbd76ffb98da43e27ef3217e445f",
+   "size": 2596
+  },
+  {
+   "path": "pilot/ai-sync-004/event_schema_fixed.py",
+   "sha": "89173a983a4ff4e7b43997ec39df7ec7ecbdb84d",
+   "size": 3423
+  },
+  {
+   "path": "pilot/ai-sync-004/event_schema_rev4.py",
+   "sha": "fd9ba18b215ee0aeda4c9764d4c8b586b2e2244d",
+   "size": 8031
+  },
+  {
+   "path": "pilot/ai-sync-004/integration_v1.py",
+   "sha": "4c03e6c45c29895fbcc86c5ac21d98d88d5c8fab",
+   "size": 11376
+  },
+  {
+   "path": "pilot/ai-sync-004/integration_v2.py",
+   "sha": "9d7dd00e0ea3b92f8b628ad3a378e8749dd5d9f3",
+   "size": 20100
+  },
+  {
+   "path": "pilot/ai-sync-004/integration_v3.py",
+   "sha": "6a85130d77cbe0bf54179030a49fbf410b8571d5",
+   "size": 28331
+  },
+  {
+   "path": "pilot/ai-sync-004/ledger_v3.py",
+   "sha": "1558adf636427ed65987fc7b91a7cca252793616",
+   "size": 11185
+  },
+  {
+   "path": "pilot/ai-sync-004/monitor_reliability.py",
+   "sha": "c98e89c60800ef46b50c87e7ad27f6ee5cd31b43",
+   "size": 6990
+  },
+  {
+   "path": "pilot/ai-sync-004/monitor_reliability_rev2.py",
+   "sha": "f46809ce84d92bed7cbce970991eb11dfce5abf5",
+   "size": 5704
+  },
+  {
+   "path": "pilot/ai-sync-004/monitor_reliability_rev3_fixed.py",
+   "sha": "7da53185135673e6a2895773ed7e7afea2f9513c",
+   "size": 15781
+  },
+  {
+   "path": "pilot/ai-sync-004/monitor_reliability_rev4.py",
+   "sha": "8b706942981bef094bd7c1d921db1d3599206f94",
+   "size": 26531
+  },
+  {
+   "path": "pilot/ai-sync-004/operations-manual-v1.md",
+   "sha": "0c3db9bbf33d3dca6daa0293ae578eacaa6e3a4e",
+   "size": 3627
+  },
+  {
+   "path": "pilot/ai-sync-004/p3-validator-v5-design.md",
+   "sha": "174b9c41b047b1ab5bd4acff8a79c999fcf374c4",
+   "size": 2167
+  },
+  {
+   "path": "pilot/ai-sync-004/request-p0-rev2-p1.md",
+   "sha": "7c5ace353ee96ba525152ce94dda6aaa0f9e89e1",
+   "size": 1241
+  },
+  {
+   "path": "pilot/ai-sync-004/request-p0-rev3-p2.md",
+   "sha": "913c68e70a4e5919cddf4eefbd90375334a6de49",
+   "size": 1592
+  },
+  {
+   "path": "pilot/ai-sync-004/request-p0-rev4-p2.md",
+   "sha": "22a1f840509345d14de56140ff53cb20c99e9d65",
+   "size": 2066
+  },
+  {
+   "path": "pilot/ai-sync-004/request-supervisor-p1-p3-rev2.md",
+   "sha": "94af957f1a93357095c22270f0af5bc06adca729",
+   "size": 2179
+  },
+  {
+   "path": "pilot/ai-sync-004/request-supervisor-p1-p3.md",
+   "sha": "157df9bd1beb82fbe9cd4a834644eb8ca6b0fec7",
+   "size": 1745
+  },
+  {
+   "path": "pilot/ai-sync-004/scenario_v1.py",
+   "sha": "4ab56096a9c3b69b623af820486320e1544935e6",
+   "size": 9844
+  },
+  {
+   "path": "pilot/ai-sync-004/scenario_v2.py",
+   "sha": "61f1fb182e46e16d9648fe34ce6b4428bd251a66",
+   "size": 10027
+  },
+  {
+   "path": "pilot/ai-sync-004/scenario_v3.py",
+   "sha": "9906876f0c49b4a64efcdadcbbd1193744247e2a",
+   "size": 10107
+  },
+  {
+   "path": "pilot/ai-sync-004/supervisor_p1.py",
+   "sha": "a62d8c4039a531f8ee8183b00440793fd7f4e4dd",
+   "size": 10368
+  },
+  {
+   "path": "pilot/ai-sync-004/supervisor_p1_rev2.py",
+   "sha": "18b3ec93ceae71bdac41e95d70dde79f8039f2f5",
+   "size": 17676
+  },
+  {
+   "path": "pilot/ai-sync-004/test_integration_v1.py",
+   "sha": "182c0646432b892e8ec713bcfb2450691958c09d",
+   "size": 9467
+  },
+  {
+   "path": "pilot/ai-sync-004/test_integration_v2.py",
+   "sha": "536aae5544780946a5c0a81eb4beea9b842b6e11",
+   "size": 15056
+  },
+  {
+   "path": "pilot/ai-sync-004/test_integration_v3.py",
+   "sha": "4bc35fc4e5b50dde016d86caaf2ff75ff1aa7eca",
+   "size": 25873
+  },
+  {
+   "path": "pilot/ai-sync-004/test_monitor_reliability.py",
+   "sha": "bf20b712e6e603e964a840c7a8927651ff6c4921",
+   "size": 4295
+  },
+  {
+   "path": "pilot/ai-sync-004/test_monitor_reliability_rev2.py",
+   "sha": "4c24defc0a707d774e99828d0fbc236e3944852b",
+   "size": 2926
+  },
+  {
+   "path": "pilot/ai-sync-004/test_rev3_fixed.py",
+   "sha": "18888fd5a964ed1941fb0bcad2b6a5356edfe6c5",
+   "size": 7341
+  },
+  {
+   "path": "pilot/ai-sync-004/test_rev4.py",
+   "sha": "957963d34a4110bbe1f0a628bbe68fb73fbce791",
+   "size": 10477
+  },
+  {
+   "path": "pilot/ai-sync-004/test_scenario_v1.py",
+   "sha": "f199678965dca3129ba8a2930e4f57a5ed56acfb",
+   "size": 1439
+  },
+  {
+   "path": "pilot/ai-sync-004/test_scenario_v2.py",
+   "sha": "478118700cfd9965450bf8b98620efc8941d4d55",
+   "size": 1668
+  },
+  {
+   "path": "pilot/ai-sync-004/test_scenario_v3.py",
+   "sha": "98234cf67fb556cb48e169955a2baa7fc265bd58",
+   "size": 1669
+  },
+  {
+   "path": "pilot/ai-sync-004/test_supervisor_p3.py",
+   "sha": "a170d3affd10f10ed11921ec7f8d0453a957480d",
+   "size": 11160
+  },
+  {
+   "path": "pilot/ai-sync-004/test_supervisor_p3_rev2.py",
+   "sha": "5b22e8cb132fd837d69742b9343d68c6ec65db7e",
+   "size": 22905
+  },
+  {
+   "path": "pilot/ai-sync-004/validator_v5.py",
+   "sha": "698601e83b525ca791db53812581c0611039330c",
+   "size": 12294
+  },
+  {
+   "path": "pilot/ai-sync-004/validator_v5_rev2.py",
+   "sha": "b42638ad2e7910cbacf6165b3beab781e1d684ee",
+   "size": 20144
+  }
+ ],
+ "provenance": {
+  "commit": "41f43d3cca55424e36ac12bf99b4507d065e98ac",
+  "fetched": "2027-01-01",
+  "note": "directory listing only (path/size/blob sha); tree sha not obtained, file contents not fetched",
+  "source": "GitHub read-only get_file_contents, pilot/ai-sync-004, ref refs/heads/sandbox-v07"
+ }
+}
